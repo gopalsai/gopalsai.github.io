@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Gopal Nanduri · Staff Software Engineer</title>
+<meta name="description" content="Staff Software Engineer. Java, Spring Boot, Angular, OAuth2, PostgreSQL. Modernizing finance-critical platforms.">
+<style>
+:root{
+  --bg:#060a14; --bg2:#0b1222; --panel:rgba(18,28,50,.62); --line:rgba(120,160,255,.16);
+  --ink:#e8eefc; --muted:#8fa0c4; --c1:#5ef2ff; --c2:#9b7bff; --c3:#ff5ecf; --c4:#b6ff6a;
+  --glow:0 0 24px rgba(94,242,255,.28);
+}
+[data-theme="light"]{
+  --bg:#f3f6fc; --bg2:#e9eef9; --panel:rgba(255,255,255,.8); --line:rgba(40,70,140,.16);
+  --ink:#121a2e; --muted:#546085; --c1:#0a7fb0; --c2:#6a46e0; --c3:#c4208f; --c4:#3b8a0a;
+  --glow:0 0 18px rgba(10,127,176,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,30%),rgba(94,242,255,.10),transparent 60%),
+             radial-gradient(900px 500px at 85% -10%,rgba(155,123,255,.14),transparent 60%)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--c1)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.logo{font-weight:700;letter-spacing:.04em}
+.logo b{color:var(--c1)}
+nav.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav.links a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav.links a:hover{color:var(--ink);background:var(--line)}
+button.icon{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit}
+button.icon:hover{box-shadow:var(--glow)}
+section{padding:84px 0 10px;position:relative}
+.eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--c1);margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:720px;margin:0 0 28px}
+.hero{padding:96px 0 40px;min-height:78vh;display:flex;align-items:center}
+.hero h1{font-size:clamp(40px,7.5vw,84px);line-height:1.02;margin:10px 0 14px;letter-spacing:-.03em}
+.grad{background:linear-gradient(100deg,var(--c1),var(--c2) 45%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing{font:500 clamp(16px,2.4vw,22px)/1.4 ui-monospace,Menlo,monospace;color:var(--c4);min-height:1.6em}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--c4);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pitch{max-width:640px;color:var(--muted);margin:16px 0 26px;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.primary{background:linear-gradient(100deg,var(--c1),var(--c2));color:#04101a;border:0}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:44px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--c1)}
+.stat span{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c1) 45%,var(--line));box-shadow:var(--glow)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:6px 0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.tag{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--c2);margin:4px 6px 0 0}
+.big{font:700 28px/1 ui-sans-serif,system-ui;color:var(--c4);letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip[aria-pressed="true"],.chip.on{color:#04101a;background:linear-gradient(100deg,var(--c1),var(--c2));border-color:transparent;font-weight:600}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* constellation */
+.cwrap{position:relative;border:1px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden}
+#const{display:block;width:100%;height:520px;cursor:crosshair}
+.tip{position:absolute;pointer-events:none;background:var(--bg2);border:1px solid var(--c1);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:13px;max-width:260px;opacity:0;transition:opacity .15s;box-shadow:var(--glow);z-index:3}
+.panel{padding:14px 18px;border-top:1px solid var(--line);color:var(--muted);min-height:64px;font-size:15px}
+.panel b{color:var(--ink)}
+/* timeline */
+.tl{position:relative;margin-left:10px;padding-left:28px;border-left:2px solid;border-image:linear-gradient(var(--c1),var(--c2),var(--c3)) 1}
+.ti{position:relative;margin:0 0 20px}
+.ti::before{content:"";position:absolute;left:-37px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c1);box-shadow:var(--glow)}
+.ti .yr{font:700 13px/1 ui-monospace,Menlo,monospace;color:var(--c1);letter-spacing:.14em}
+.ti details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:6px}
+.ti summary{cursor:pointer;font-weight:600;list-style:none}
+.ti summary::-webkit-details-marker{display:none}
+.ti summary::after{content:"+";float:right;color:var(--c1)}
+.ti details[open] summary::after{content:"–"}
+.ti ul{margin:10px 0 2px;padding-left:20px;color:var(--muted)}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabpane{display:none}.tabpane.on{display:block}
+/* terminal */
+.term{background:#04070d;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--glow)}
+.term .bar{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+#out{padding:14px 16px;height:280px;overflow:auto;color:#b6ffd9;font:14px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.term form{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.term span.p{color:var(--c1);font:14px ui-monospace,Menlo,monospace}
+#cmd{flex:1;background:transparent;border:0;outline:0;color:#e8eefc;font:14px ui-monospace,Menlo,monospace}
+/* ratings strip, quotes, bars */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:5px;margin:6px 0 10px}
+.cell{height:46px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;font:600 10px/1 ui-monospace,Menlo,monospace;color:#04101a;padding-bottom:4px;cursor:pointer}
+.cell.hp{background:var(--c1)}.cell.ot{background:#ffb25e}.cell.tr{background:var(--c2)}.cell.ae{background:var(--c4)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;margin-bottom:18px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.rev summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rev summary::-webkit-details-marker{display:none}
+.rev summary .d{color:var(--muted);font-weight:400;font-size:13px}
+.rev h4{margin:14px 0 4px;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+.rev ul{margin:4px 0;padding-left:20px;color:var(--muted);font-size:15px}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--c3);color:var(--ink);font-style:italic;font-size:15px}
+.note{border-left:3px solid var(--c4);background:color-mix(in srgb,var(--c4) 8%,transparent);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;color:var(--muted);margin-top:8px}
+.dsg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.dsg summary{cursor:pointer;font-weight:600;list-style:none}
+.dsg summary::-webkit-details-marker{display:none}
+.dsg summary .d{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.dsg p{margin:8px 0;color:var(--muted);font-size:15px}
+.dsg p b{color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:190px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar i{display:block;width:100%;max-width:56px;border-radius:8px 8px 0 0;background:linear-gradient(var(--c1),var(--c2));min-height:2px;transition:height .9s}
+.bar em{font:600 12px/1.2 ui-monospace,Menlo,monospace;color:var(--ink);font-style:normal;margin-bottom:4px}
+.axis{display:flex;gap:10px;padding:6px 4px 0}
+.axis span{flex:1;text-align:center;color:var(--muted);font:12px ui-monospace,Menlo,monospace}
+.bars.alt .bar i{background:linear-gradient(var(--c4),var(--c1))}
+ul.rules{margin:6px 0;padding-left:20px;color:var(--muted);font-size:15px}
+ul.rules li{margin:5px 0}
+footer{padding:60px 0 50px;color:var(--muted);text-align:center;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}nav.links{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo mono">&lt;<b>sai</b>/gopal&gt;</div>
+  <nav class="links">
+    <a href="#impact">Impact</a><a href="#recognition">Reviews</a><a href="#skills">Skills</a><a href="#designs">Designs</a>
+    <a href="#devops">DevOps</a><a href="#collab">Collaboration</a><a href="#journey">Journey</a><a href="#craft">Craft</a>
+    <a href="#github">GitHub</a><a href="#terminal">Terminal</a><a href="#connect">Connect</a>
+  </nav>
+  <button class="icon" id="theme" aria-label="Toggle light or dark theme">◐</button>
+</div></header>
+
+<main>
+<div class="wrap">
+
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">Staff Software Engineer · Premier Inc.</div>
+    <h1>Sai Gopal<br><span class="grad">Nanduri</span></h1>
+    <div class="typing" aria-live="polite"><span id="typed"></span><span class="caret"></span></div>
+    <p class="pitch">I keep finance-critical platforms fast, secure and current: full-stack Java and Angular, OAuth2, PostgreSQL and the delivery pipelines around them. Eight years on one product, from AngularJS to Angular 14, from Spring Boot 1.2 to 2.2, from a single tenant to many.</p>
+    <div class="cta">
+      <a class="btn primary" href="#impact">See the impact</a>
+      <a class="btn" href="#terminal">Try the terminal</a>
+      <a class="btn" href="#connect">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="8" data-suffix="+">0</b><span>years on one product</span></div>
+      <div class="stat"><b data-n="716">0</b><span>commits since 2018</span></div>
+      <div class="stat"><b data-n="12" data-suffix="M+">0</b><span>rows tamed in one redesign</span></div>
+      <div class="stat"><b data-n="50" data-suffix="s → 5s">0</b><span>dashboard load time</span></div>
+      <div class="stat"><b data-n="203">0</b><span>schema migrations managed</span></div>
+      <div class="stat"><b data-n="13">0</b><span>quarters rated High Performer</span></div>
+      <div class="stat"><b data-n="112">0</b><span>infra, shell, Terraform, Puppet commits</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="eyebrow">Impact</div>
+  <h2>Things I shipped that moved the needle</h2>
+  <p class="lead">Filter by the kind of work. Figures marked <i>self-reported</i> come from my own measurements.</p>
+  <div class="chips" id="impactChips" role="group" aria-label="Filter impact"></div>
+  <div class="grid" id="impactGrid"></div>
+</section>
+
+<section id="recognition">
+  <div class="eyebrow">Reviews</div>
+  <h2>What my managers wrote, quarter by quarter</h2>
+  <p class="lead">18 rated review periods (FY21 Q3 to FY26 year end), with the achievements I recorded and my manager's words. Short excerpts, no names. Click a cell or open a period.</p>
+  <div class="strip" id="ratingStrip" aria-label="Manager rating per review period"></div>
+  <div class="legend"><span><i style="background:var(--c1)"></i>High Performer (13)</span><span><i style="background:#ffb25e"></i>On Target (1)</span><span><i style="background:var(--c2)"></i>On Track (2)</span><span><i style="background:var(--c4)"></i>Achieved Expectations (2)</span></div>
+  <div class="chips" id="revChips" role="group" aria-label="Filter reviews by fiscal year"></div>
+  <div id="revList"></div>
+</section>
+
+<section id="skills">
+  <div class="eyebrow">Skill constellation</div>
+  <h2>How my stack connects</h2>
+  <p class="lead">Hover a star for detail. Pick a cluster to light it up.</p>
+  <div class="chips" id="groupChips" role="group" aria-label="Highlight skill group"></div>
+  <div class="cwrap">
+    <canvas id="const" aria-label="Interactive skill constellation"></canvas>
+    <div class="tip" id="tip"></div>
+    <div class="panel" id="cpanel">Move over a skill to see how I have used it.</div>
+  </div>
+</section>
+
+<section id="designs">
+  <div class="eyebrow">Solution architecture</div>
+  <h2>Designs I have written and defended</h2>
+  <p class="lead">Each one follows the same shape: problem, options, decision, risks, and what happened. Open any entry.</p>
+  <div class="chips" id="dsgChips" role="group" aria-label="Filter designs"></div>
+  <div id="dsgList"></div>
+</section>
+
+<section id="devops">
+  <div class="eyebrow">Shell · Linux · AWS · Terraform · Services</div>
+  <h2>The platform underneath the app</h2>
+  <p class="lead">End-to-end ownership means the build, the servers and the pipelines too. 112 of my 716 commits touch infrastructure, shell, Terraform or Puppet. Evidence is drawn from commits and design emails.</p>
+  <div class="grid" style="margin-bottom:22px">
+    <div class="card"><h3>Infra commits per year</h3><p>Commits touching infra, shell, Terraform and Puppet paths.</p>
+      <div class="bars" id="infraBars"></div><div class="axis" id="infraAxis"></div></div>
+    <div class="card"><h3>Reading the chart</h3>
+      <p>2019 was the build-out year: Puppet, the import script, Logstash and database backups. 2021 brought the Terraform server lockdown and scanning. 2026 returned to infrastructure with key rotation, the OAuth2 plumbing in shell and the CI toolchain recovery.</p>
+      <p class="mono" style="font-size:13px">2018 has none: that year was app and front-end work.</p></div>
+  </div>
+  <div class="tabs" id="opsTabs" role="tablist"></div>
+  <div id="opsPanes"></div>
+</section>
+
+<section id="collab">
+  <div class="eyebrow">Collaboration</div>
+  <h2>How I work with developers, other teams and the business</h2>
+  <p class="lead">Drawn from a year of sent mail. Audiences are shown by role.</p>
+  <div class="tabs" id="colTabs" role="tablist"></div>
+  <div id="colPanes"></div>
+</section>
+
+<section id="journey">
+  <div class="eyebrow">Journey</div>
+  <h2>From feature builder to platform owner</h2>
+  <p class="lead">Developer, then primary owner, then technical lead, then cross-team architect. Open an entry for the detail.</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="craft">
+  <div class="eyebrow">Craft</div>
+  <h2>How I build</h2>
+  <p class="lead">Patterns distilled from eight years of commits. Each one is a habit I keep, with the guard rail that goes with it.</p>
+  <div class="tabs" id="craftTabs" role="tablist"></div>
+  <div id="craftPanes"></div>
+</section>
+
+<section id="voice">
+  <div class="eyebrow">Communication</div>
+  <h2>How I write and decide</h2>
+  <p class="lead">From years of sent mail: structured, honest about uncertainty, and closed-loop.</p>
+  <div class="grid" id="voiceGrid"></div>
+</section>
+
+<section id="github">
+  <div class="eyebrow">GitHub</div>
+  <h2>Contributions, year by year</h2>
+  <p class="lead">Public contribution counts from <a href="https://github.com/gopalsai">github.com/gopalsai</a>, which opened in October 2018. Most of my work lives in private company repositories, so the public graph understates it: my 716 commits in the main product repo since 2018 are a better measure.</p>
+  <div class="grid" style="margin-bottom:22px">
+    <div class="card"><h3>Contributions per year</h3><p>Hover a bar for active days.</p>
+      <div class="bars alt" id="ghBars"></div><div class="axis" id="ghAxis"></div></div>
+    <div class="card"><h3>Commits in the main repo per year</h3><p>Non-merge commits by me since 2018.</p>
+      <div class="bars" id="cmBars"></div><div class="axis" id="cmAxis"></div></div>
+  </div>
+  <div class="grid" id="repoGrid"></div>
+</section>
+
+<section id="terminal">
+  <div class="eyebrow">Terminal</div>
+  <h2>Ask me anything (about my profile)</h2>
+  <p class="lead">Type <span class="mono">help</span>. Commands: whoami, skills, impact, timeline, stack, learning, reviews, designs, devops, collab, github, contact, theme, clear.</p>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div id="out" role="log" aria-live="polite"></div>
+    <form id="tf" autocomplete="off"><span class="p">sai@profile:~$</span><input id="cmd" aria-label="Terminal command" spellcheck="false"></form>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="eyebrow">Connect</div>
+  <h2>Let's build something durable</h2>
+  <p class="lead">Open to conversations about platform modernization, authentication, performance and engineering leadership.</p>
+  <div class="cta">
+    <!-- ponytail: set your real links in CONFIG at the bottom of this file -->
+    <a class="btn primary" id="lnkGithub" href="#">GitHub</a>
+    <a class="btn" id="lnkLinkedin" href="#">LinkedIn</a>
+  </div>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">Built with plain HTML, CSS and JavaScript. No trackers, no external requests.</div></footer>
+
+<script>
+(function(){
+"use strict";
+// ---- CONFIG: edit before publishing ----
+var CONFIG={github:"https://github.com/gopalsai",linkedin:"https://www.linkedin.com/in/sai-gopal-n-88b65159"};
+
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+
+// ---- data ----
+var IMPACT=[
+ {cat:"Performance",title:"12M-row dashboard redesign",big:"50s → <5s",text:"Replaced direct queries on a table of 12M+ growing rows with a pre-computed, reusable data model. Default view dropped from about 50 s to under 5 s; a 31 s filter dropped under 1 s. Reported as a before/after table with reproducible queries.",tags:["PostgreSQL","Spring","Angular"]},
+ {cat:"Architecture",title:"Re-platform vs rewrite, answered with evidence",big:"In-place wins",text:"Assessed a production forecasting platform end to end (backend, SPA, model service, data, infra). Recommended ordered in-place upgrades over a lakehouse or React rewrite, with a time-boxed spike and an honest 2–3 month range.",tags:["Assessment","Roadmap","Risk"]},
+ {cat:"Security",title:"OAuth2 / Azure B2C migration to production",big:"21 files · 741 adds",text:"Led authorization-code and client-credentials flows plus a resource server used by other teams: dual JWT decoders, scope-to-role mapping, front-end token refresh with request queuing, per-environment secrets, and a per-environment post-deploy checklist.",tags:["OAuth2","OIDC","JWT"]},
+ {cat:"Delivery",title:"AngularJS → Angular 14 modernization",big:"No major incidents",text:"Led a year-long migration of a production finance UI. Introduced RxJS, global error toasts, loading progress and Material dialogs; cut redundant REST calls and roughly 2,000 lines of legacy code (self-reported).",tags:["Angular 14","RxJS","TypeScript"]},
+ {cat:"Architecture",title:"Multi-tenant business instances",big:"Many tenants",text:"Designed dynamic tenant creation with per-instance access control: tenant scoping through every layer, per-tenant tables and cache keys, and a value object in place of raw strings.",tags:["Multi-tenancy","Access control"]},
+ {cat:"Delivery",title:"Spring Boot 1.2 → 1.5 → 2.2",big:"Zero post-release issues",text:"Led multi-step framework upgrades with Flyway schema-history migration. The 1.5.22 production release shipped with zero issues. Later extended Maven → Gradle upgrades to two other production data services.",tags:["Spring Boot","Gradle","Flyway"]},
+ {cat:"Security",title:"Log4j2 / Log4Shell response",big:"Same-week fix",text:"Rapid production mitigation, then scanning moved into the pipeline and dependency versions pinned.",tags:["Incident","Supply chain"]},
+ {cat:"Reliability",title:"Month-end data-loss fix",big:"Concurrent model calls",text:"Fixed data loss in a month-end accuracy process by adding concurrent request handling (gunicorn) to the Python forecasting service. Month-end and fiscal-year-end have run smoothly since.",tags:["Python","gunicorn"]},
+ {cat:"Reliability",title:"CI server recovery and root-cause analysis",big:"Runbook + RCA",text:"Recovered a CI server after a disk cleanup exposed database ordering and trigger errors. Backed up first, reset history only, monitored the next pipeline run, and wrote the RCA as a hypothesis with evidence and a rule going forward.",tags:["CI/CD","Incident","RCA"]},
+ {cat:"Reliability",title:"Permanent fix for builds on a 2015 Java runtime",big:"Whole toolchain on 8u482",text:"Traced HTTPS build failures to a frozen 2015 JDK with expired certificates and old TLS. Moved the CI server, agents, log shipper and Gradle to a current Temurin 8 build and framed it as operational debt for planning.",tags:["Java 8","TLS","CI"]},
+ {cat:"Delivery",title:"One-click receivables cleanup (AutoSweeper)",big:"16–24 h / quarter",text:"Automated stale-receivable cleanup with daily validations, email plus UI notification, and S3-stored reports. Saves an estimated 16–24 working hours per quarter and removes the IT dependency for users (self-reported).",tags:["Automation","S3","Notifications"]},
+ {cat:"Leadership",title:"Dev lead: reviews, hiring, mentoring",big:"Onshore + offshore",text:"Design and code reviews, release prep, backlog grooming with the BA, interviews, onboarding docs and training for new engineers, plus guidance to other teams through their own migrations.",tags:["Mentoring","Hiring","Design reviews"]},
+ {cat:"Delivery",title:"UI/UX redesign mockups for about 10 screens",big:"Reviewed before build",text:"Authored interactive HTML mockups (charts, sticky columns, filter chips, night mode), put design options to a stakeholder vote and asked for review before development to avoid rework.",tags:["UX","ECharts","Stakeholders"]},
+ {cat:"Architecture",title:"Fiscal calendar redesign",big:"38 stories · ~170 days",text:"Replaced a July-June rule hard-coded across Java, SQL and Angular with two small tables read by every layer, behind a switch with shadow verification and a golden-master test over all history. Found latent defects on the way.",tags:["Design","Risk control","Postgres"]},
+ {cat:"Architecture",title:"Multiple predecessors per contract",big:"27 stories · ~94 pts",text:"Chose a pipe-delimited import value with fail-fast validation over wider schemas, a junction table, a UI badge and a skip rule for forecast migration. Aggregation deliberately deferred.",tags:["Data model","Import","Scope control"]},
+ {cat:"Architecture",title:"Postgres 9.3 migration plan",big:"12-item risk register",text:"Dump-and-restore rehearsal plan for a database end-of-life since 2020, with the inheritance-partition risk found in code review and a written rollback.",tags:["PostgreSQL","Migration","Risk"]},
+ {cat:"Delivery",title:"Puppet modernization, Phase 0",big:"1,771 → 2 lint findings",text:"Pinned 22 modules, added a drift check, a lint gate and eight role compile tests, and wired them into Gradle. The gate found real bugs on day one, and the plan lists what was deliberately skipped.",tags:["Puppet","Gradle","Testing"]},
+ {cat:"Reliability",title:"CI-to-GitHub connectivity diagnosis",big:"3 IPs, 1 allowed",text:"Found that the firewall inspected SSH on any port and that the host name rotated across three IPs with only one permitted, then had the rule rescoped to the host name.",tags:["Networking","SSH","DNS"]},
+ {cat:"Delivery",title:"Databricks integration over OAuth2",big:"API over copies",text:"Recommended API pull over a chain of copies, and delivered OAuth2-protected extract endpoints with instance scoping by token role.",tags:["OAuth2","API","Data"]},
+ {cat:"Reliability",title:"Production triage",big:"20–60 min typical",text:"Typical production issue mitigation of 20 to 60 minutes depending on server access (self-reported). Root-cause fixes preferred over manual cleanup, for example duplicate rows that had been deleted by hand once before.",tags:["On-call","Root cause"]}
+];
+
+var GROUPS={
+ Backend:{c:"#5ef2ff",nodes:[
+  ["Java 8","Primary backend language; Java 8 idioms kept consistent with the codebase."],
+  ["Spring Boot","1.2 → 1.5 → 2.2 upgrades; constructor injection, typed exceptions, @ControllerAdvice."],
+  ["Spring Integration","Splitter/aggregator pipelines for month-end aggregation, accuracy, thresholds."],
+  ["JPA","Lazy mappings, DTO constructor queries, native queries for hot paths."],
+  ["Gradle","Maven → Gradle migrations on two production services."]]},
+ Frontend:{c:"#9b7bff",nodes:[
+  ["Angular 14","Led the AngularJS migration: feature modules, typed models."],
+  ["RxJS","forkJoin, catchError, request queuing for token refresh."],
+  ["TypeScript","Strict typing across the SPA."],
+  ["AngularJS","Years of legacy client work before the migration."],
+  ["HTML/CSS mockups","Interactive redesign mockups with ECharts and a night-mode variant."]]},
+ Data:{c:"#b6ff6a",nodes:[
+  ["PostgreSQL","12M-row redesigns, partitioning, query tuning, dump/restore migration planning."],
+  ["Flyway","200+ dated migrations; ordered and idempotent."],
+  ["Liquibase","Architecture guidance for DB-execution pipelines on a sister app."],
+  ["Redis","Cache and session store, per-tenant keys."],
+  ["S3","Report storage, upload hardening."]]},
+ Security:{c:"#ff5ecf",nodes:[
+  ["OAuth2 / OIDC","Auth-code and client-credentials flows, resource server, token refresh."],
+  ["Azure AD B2C","Scopes and claims replacing legacy directory login."],
+  ["JWT","Dual decoders with separate JWK sets per client registration."],
+  ["Log4j2 response","Rapid remediation and scanning in the pipeline."],
+  ["git-crypt","Encrypted secrets with access offboarding."]]},
+ Infra:{c:"#ffb25e",nodes:[
+  ["AWS","EC2, S3, Secrets Manager, security groups, NAT design, key rotation."],
+  ["Terraform","Server lockdown across seven modules, volumes, security groups, per-environment config."],
+  ["Puppet","Roles and profiles, Postgres auth, backups, Logstash; modernization plan and Phase 0."],
+  ["Bash","Import and backup scripts, scanning wrappers, CI debugging, OAuth2 plumbing through the CLI."],
+  ["Linux","Hardening, JVM and GC tuning, cron, truststores, iptables, systemd design."],
+  ["Ansible (learning)","Stated learning goal; no shipped work yet."],
+  ["GoCD / Bamboo","Pipelines, agents, CI recovery, scanning."]]},
+ Python:{c:"#6ea8ff",nodes:[
+  ["Flask + gunicorn","Forecasting model service with concurrent request handling."],
+  ["Model service ops","Degraded-mode routing when the model service is slow."]]},
+ Leading:{c:"#ffd86e",nodes:[
+  ["Architecture reviews","Evidence-based recommendations with stated limits."],
+  ["Mentoring","Onboarding docs, pairing, design guidance."],
+  ["Hiring","Interviewing engineering candidates."],
+  ["Incident comms","Clear status, ETAs and closed loops."],
+  ["Estimating","Capacity-aware estimates, flagged early."]]}
+};
+
+var TIMELINE=[
+ {y:"2018–2019",t:"Full-stack builder on a forecasting platform",pts:["AngularJS client, Spring Boot services, Jasmine specs, Spring Integration pipelines.","Vertical feature slices from domain to UI to tests, tied to tickets.","Root-cause fixes in shared helpers (rounding, comparators)."]},
+ {y:"2020",t:"Drill-down analytics and validated imports",pts:["Multi-level drill-down UI and API slices.","Collect-all-errors CRF validators with line numbers.","Terraform and Puppet changes; secrets moved to a secrets manager."]},
+ {y:"2021",t:"Multi-tenant architecture, second app to production",pts:["Business-instance model with access control through every layer.","Typed exceptions with a central handler; import errors persisted and emailed.","Took over an inherited app and shipped it; built CI/CD pipelines; Log4j2 response."]},
+ {y:"2022",t:"Platform upgrades and technical go-to",pts:["Spring Boot 1.2 → 1.5 → 2.2 with zero post-release issues on 1.5.22.","Explicit timeouts, pool sizes and upload allowlists after a security scan.","Onboarded new engineers; wrote stories; guided architecture."]},
+ {y:"2023",t:"Tech lead and front-end modernization begins",pts:["Python service fix for month-end data loss.","Debugged a database connection-limit issue on a loaned-in project.","Interviewing, mentoring and Angular 13 → 14."]},
+ {y:"2024",t:"Angular 14 shipped; automation and platform reach",pts:["AngularJS → Angular 14 delivered with no major incidents.","AutoSweeper, daily validations, notifications.","Maven → Gradle and Spring Boot upgrades on two further services."]},
+ {y:"2025",t:"Staff Software Engineer: cross-team architecture",pts:["OAuth2 migration architecture and training for other teams.","Security remediation, Postgres tuning and API performance.","Hiring, onboarding and design authority."]},
+ {y:"2026",t:"From features to solution ownership",pts:["OAuth2 Phase 2 to production (March).","Permanent fix for CI builds on a 2015 JDK; CI recovery and RCA.","12M-row redesign; UX mockups for about 10 screens; modernization assessment; fiscal- to calendar-year change."]}
+];
+
+var CRAFT=[
+ {k:"Build",items:[
+  ["Vertical slices","Entity, repository, service, API, client and migration change together, then compile."],
+  ["Extend, don't rewrite","Add a bean, method or parameter beside the old one; switch one call site."],
+  ["Tenant everywhere","Every endpoint, query and cache key takes the tenant, with a test proving isolation."],
+  ["Reuse before new","Search for an existing helper before writing a new one."]]},
+ {k:"Guard rails",items:[
+  ["Fail loud","Missing reference data throws with the offending value; no silent defaults."],
+  ["Bounded everything","Explicit timeouts, pool sizes, bounded executors; retry only idempotent calls."],
+  ["Validate in depth","Annotations plus database constraints; collect every error with its row."],
+  ["Numbers carefully","Guard divisors, use compareTo, explicit rounding, round once."]]},
+ {k:"Fix",items:[
+  ["Root cause","Reproduce, find the shared function, fix there, then check every caller."],
+  ["Measure","Before/after numbers in the commit or the email."],
+  ["Test the boundary","A regression test pins the failing case in the same change."],
+  ["Name the stopgap","If a workaround is needed, record it and the follow-up ticket."]]},
+ {k:"Ship",items:[
+  ["Ordered migrations","Dated, idempotent Flyway files; new file for every change after merge."],
+  ["Release notes first","Timeline, per-consumer impact, then a post-deploy checklist per environment."],
+  ["Close the loop","Verify after release, confirm in writing, thank whoever stepped in."],
+  ["One concern per commit","Ticket id, a why line, per-file bullets."]]}
+];
+
+var VOICE=[
+ {t:"Structured by default",p:"Greeting, one-line purpose, numbered sections, a bold recommendation and a next step. Tables for before/after numbers."},
+ {t:"Honest about uncertainty",p:"Separates verified from assumed. Says what was not read and proposes a spike. Labels an RCA as a well-supported hypothesis until confirmed."},
+ {t:"Ties tech to business",p:"Explains the cost of dev downtime, scalability headroom or user readability, so priorities can be set by the people who own them."},
+ {t:"Estimates with capacity",p:"Names the gap (about 75 h of stories against 56–61 h of capacity) and asks early instead of carrying over quietly."},
+ {t:"Visible and closed-loop",p:"Copies leaders on blockers without raising the temperature, and confirms when resolved."},
+ {t:"Owns the bus-factor",p:"Writes the runbook, offers the walkthrough and records follow-up tickets for what is out of scope."}
+];
+
+var LEARN="Learning now: Azure AD B2C scopes and claims, AWS certification path, Ansible/Puppet/Terraform depth, Databricks Lakebase, AI-assisted engineering workflows.";
+
+// ---- theme ----
+var root=document.documentElement;
+try{var th=localStorage.getItem("theme");if(th)root.setAttribute("data-theme",th)}catch(e){}
+$("#theme").onclick=function(){var n=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}};
+document.addEventListener("pointermove",function(e){root.style.setProperty("--mx",e.clientX+"px");root.style.setProperty("--my",e.clientY+"px")});
+
+// ---- links ----
+$("#lnkGithub").href=CONFIG.github;$("#lnkLinkedin").href=CONFIG.linkedin;
+
+// ---- typing ----
+var PH=["Modernizing finance-critical platforms","Java · Spring Boot · Angular · PostgreSQL","OAuth2 / OIDC architecture","Root causes over band-aids","Mentoring engineers across time zones"];
+(function(){var t=$("#typed"),i=0,j=0,del=false;
+ if(reduce){t.textContent=PH[0];return}
+ function tick(){var s=PH[i];t.textContent=s.slice(0,j);
+  if(!del&&j<s.length){j++;setTimeout(tick,55)}
+  else if(!del){del=true;setTimeout(tick,1400)}
+  else if(j>0){j--;setTimeout(tick,28)}
+  else{del=false;i=(i+1)%PH.length;setTimeout(tick,300)}}
+ tick();})();
+
+// ---- counters ----
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+ var n=+e.target.dataset.n,suf=e.target.dataset.suffix||"";
+ if(reduce){e.target.textContent=n+suf;return}
+ var s=null;function f(ts){if(s==null)s=ts;var p=Math.min((ts-s)/1200,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p===1?suf:"");if(p<1)requestAnimationFrame(f)}
+ requestAnimationFrame(f)})},{threshold:.4});
+document.querySelectorAll("[data-n]").forEach(function(n){io.observe(n)});
+
+// ---- reveal ----
+var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{threshold:.12});
+function reveal(r){(r||document).querySelectorAll(".reveal").forEach(function(n){rv.observe(n)})}
+
+// ---- impact ----
+(function(){
+ var cats=["All"];IMPACT.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
+ var chips=$("#impactChips"),grid=$("#impactGrid");
+ function render(c){grid.innerHTML="";IMPACT.filter(function(x){return c==="All"||x.cat===c}).forEach(function(x){
+  var d=el("div","card reveal in","<span class='tag'>"+x.cat+"</span><h3>"+x.title+"</h3><div class='big'>"+x.big+"</div><p>"+x.text+"</p>"+x.tags.map(function(t){return "<span class='tag'>"+t+"</span>"}).join(""));grid.appendChild(d)})}
+ cats.forEach(function(c,i){var b=el("button","chip",c);b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.onclick=function(){chips.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");render(c)};chips.appendChild(b)});
+ render("All");
+})();
+
+// ---- timeline ----
+(function(){var tl=$("#tl");TIMELINE.forEach(function(x){
+ var d=el("div","ti reveal","<div class='yr'>"+x.y+"</div><details><summary>"+x.t+"</summary><ul>"+x.pts.map(function(p){return "<li>"+p+"</li>"}).join("")+"</ul></details>");tl.appendChild(d)})})();
+
+// ---- craft tabs ----
+(function(){var tabs=$("#craftTabs"),panes=$("#craftPanes");
+ CRAFT.forEach(function(c,i){
+  var b=el("button","chip"+(i===0?" on":""),c.k);b.type="button";b.setAttribute("role","tab");
+  var p=el("div","tabpane"+(i===0?" on":""));var g=el("div","grid");
+  c.items.forEach(function(it){g.appendChild(el("div","card","<h3>"+it[0]+"</h3><p>"+it[1]+"</p>"))});p.appendChild(g);panes.appendChild(p);
+  b.onclick=function(){tabs.querySelectorAll(".chip").forEach(function(o){o.classList.remove("on")});panes.querySelectorAll(".tabpane").forEach(function(o){o.classList.remove("on")});b.classList.add("on");p.classList.add("on")};
+  tabs.appendChild(b)});})();
+
+// ---- voice ----
+(function(){var g=$("#voiceGrid");VOICE.forEach(function(v){g.appendChild(el("div","card reveal","<h3>"+v.t+"</h3><p>"+v.p+"</p>"))})})();
+
+// ---- constellation ----
+(function(){
+ var cv=$("#const"),ctx=cv.getContext("2d"),tip=$("#tip"),panel=$("#cpanel"),gc=$("#groupChips");
+ var nodes=[],centers={},active=null,hover=null,W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+ var gnames=Object.keys(GROUPS);
+ gnames.forEach(function(g){var b=el("button","chip",g);b.type="button";b.setAttribute("aria-pressed","false");
+  b.onclick=function(){active=(active===g)?null:g;gc.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed",o.textContent===active?"true":"false")});
+   panel.innerHTML=active?"<b>"+g+"</b>: "+GROUPS[g].nodes.map(function(n){return n[0]}).join(", "):"Move over a skill to see how I have used it.";draw()};gc.appendChild(b)});
+ function layout(){
+  var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var cx=W/2,cy=H/2,R=Math.min(W,H)*.34;
+  gnames.forEach(function(g,i){var a=-Math.PI/2+i*2*Math.PI/gnames.length;centers[g]={x:cx+Math.cos(a)*R*1.25,y:cy+Math.sin(a)*R}});
+  nodes=[];
+  gnames.forEach(function(g){GROUPS[g].nodes.forEach(function(n,k,arr){
+   var a=k*2*Math.PI/arr.length+gnames.indexOf(g),rr=Math.min(W,H)*.1;
+   nodes.push({g:g,l:n[0],d:n[1],bx:centers[g].x+Math.cos(a)*rr,by:centers[g].y+Math.sin(a)*rr,ph:Math.random()*6.28,x:0,y:0,c:GROUPS[g].c})})})}
+ function draw(t){
+  ctx.clearRect(0,0,W,H);t=t||0;
+  nodes.forEach(function(n){n.x=n.bx+(reduce?0:Math.cos(t/1500+n.ph)*5);n.y=n.by+(reduce?0:Math.sin(t/1300+n.ph)*5)});
+  // links inside groups and to center hubs
+  gnames.forEach(function(g){var c=centers[g],dim=active&&active!==g;
+   var ns=nodes.filter(function(n){return n.g===g});
+   ctx.globalAlpha=dim?.08:.5;ctx.strokeStyle=GROUPS[g].c;ctx.lineWidth=1;
+   ns.forEach(function(n,i){ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=ns[(i+1)%ns.length];ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke()});
+   ctx.globalAlpha=dim?.15:1;ctx.fillStyle=GROUPS[g].c;ctx.font="600 13px ui-monospace,Menlo,monospace";ctx.textAlign="center";
+   ctx.fillText(g.toUpperCase(),c.x,c.y-10);
+   ctx.beginPath();ctx.arc(c.x,c.y,4,0,6.28);ctx.fill()});
+  // inter-group links to the central core
+  ctx.globalAlpha=.12;ctx.strokeStyle="#8fa0c4";gnames.forEach(function(g){ctx.beginPath();ctx.moveTo(W/2,H/2);ctx.lineTo(centers[g].x,centers[g].y);ctx.stroke()});
+  ctx.globalAlpha=1;ctx.beginPath();ctx.arc(W/2,H/2,7,0,6.28);ctx.fillStyle="#fff";ctx.shadowColor="#5ef2ff";ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
+  nodes.forEach(function(n){var dim=active&&active!==n.g,h=hover===n;
+   ctx.globalAlpha=dim?.15:1;ctx.beginPath();ctx.arc(n.x,n.y,h?9:6,0,6.28);ctx.fillStyle=n.c;ctx.shadowColor=n.c;ctx.shadowBlur=h?24:10;ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--ink");ctx.font=(h?"600 ":"")+"12px ui-sans-serif,system-ui";ctx.textAlign="center";ctx.fillText(n.l,n.x,n.y+20)});
+  ctx.globalAlpha=1;
+  if(!reduce)requestAnimationFrame(draw)}
+ cv.addEventListener("mousemove",function(e){var r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=null;
+  nodes.forEach(function(n){if(Math.hypot(n.x-mx,n.y-my)<14)f=n});hover=f;
+  if(f){tip.style.opacity=1;tip.style.left=Math.min(mx+14,W-270)+"px";tip.style.top=(my+14)+"px";tip.innerHTML="<b>"+f.l+"</b><br>"+f.d;panel.innerHTML="<b>"+f.l+"</b> ("+f.g+"): "+f.d}else tip.style.opacity=0;
+  if(reduce)draw()});
+ cv.addEventListener("mouseleave",function(){hover=null;tip.style.opacity=0});
+ window.addEventListener("resize",function(){layout();if(reduce)draw()});
+ layout();if(reduce)draw();else requestAnimationFrame(draw);
+})();
+
+// ---- background particles ----
+(function(){
+ var c=$("#bg"),x=c.getContext("2d"),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2);
+ function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.min(90,Math.floor(W*H/18000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25})}
+ function step(){x.clearRect(0,0,W,H);var cs=getComputedStyle(document.documentElement),a=cs.getPropertyValue("--c1").trim()||"#5ef2ff";
+  x.fillStyle=a;x.strokeStyle=a;
+  for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+   x.globalAlpha=.5;x.beginPath();x.arc(p.x,p.y,1.4,0,6.28);x.fill();
+   for(var j=i+1;j<P.length;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.globalAlpha=(1-d/120)*.18;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+  if(!reduce)requestAnimationFrame(step)}
+ size();step();addEventListener("resize",function(){size();if(reduce)step()});
+})();
+
+// ---- data: reviews ----
+var REVIEWS=[
+ {p:"FY21 Q3",d:"Apr 2021",r:"On Target",c:"ot",a:["Handled all production issues","Delivered the Forecast Accuracy UI and multi-dependent drill-downs","Delivered multi-GPO work","Took the Revenue Recovery app to production","Became proficient building Bamboo pipelines for it"],q:["instrumental member of the 8ball, and now, the Revenue Recovery development team"]},
+ {p:"FY21 Q4",d:"Jul 2021",r:"High Performer",c:"hp",a:["Delivered the Submit Feedback feature to the business partner's requirements","Carried all 8Ball production support","Carried Revenue Recovery through a hard quarter, taking over unfinished stories","Started learning Python"],q:["instrumental in leading 8ball development for FY21","routinely goes above and beyond on all of his tasks","always on top of issues raised by the business and responds in a timely fashion keeping everyone in the loop"],f:"Work more closely with the lead on team issues and keep feedback tone constructive. I took it as a development objective."},
+ {p:"FY22 Q1",d:"Oct 2021",r:"High Performer",c:"hp",a:["Production support with proactive business communication","Progressed a new Canada business instance and dynamic instance creation","Moved off Revenue Recovery while continuing to guide that team"],q:["went above and beyond expectations to help ensure the reliability of the 8Ball application","great at communicating with the business and the team during times of crisis","invaluable resource and leader on the 8Ball team"]},
+ {p:"FY22 Q2",d:"Jan 2022",r:"High Performer",c:"hp",a:["Fixed a production time-zone issue","Rapid Log4j2 mitigation in production","Pivoted to the backend version upgrade and started it","Gave architecture guidance on Liquibase database pipelines for a sister app"],q:["excellent job supporting 8Ball this quarter, as well as supporting the RevRec team when needed","In the face of a challenging work environment and constantly changing priorities, Sai still manages to complete everything he is asked to do and more."]},
+ {p:"FY22 Q3",d:"Apr 2022",r:"High Performer",c:"hp",a:["Spring Boot 1.2.4 to 1.5.22 before the deadline","Released to production with no issues after release","Migrated Flyway schema history to match","Guided a sister team on blockers; onboarded two new team members"],q:["continues to lead the team in delivering enhancements and changes","He is the technical go-to","technical and application knowhow remain invaluable"]},
+ {p:"FY22 Q4",d:"Jul 2022",r:"High Performer",c:"hp",a:["Spring Boot 1.5.22 to 2.2.13 at 80%","Business-instance work at 65-70%","Wrote requirement stories and guided developers","Fiscal year-end and month-end ran without major issues"],q:["continues to guide the developers in the technical and architectural aspects of 8Ball","instrumental in making sure our Month End Financial events go as smoothly as possible"]},
+ {p:"FY23 Q1",d:"Oct 2022",r:"High Performer",c:"hp",a:["Delivered the security-driven backend upgrade on time","Fixed month-end data loss in forecast accuracy using the Python service, with concurrent requests via gunicorn","Mentored the team on every sprint's tasks","Mitigated production issues in 20 minutes to 1 hour (self-reported)"],q:["great tech lead for the development teams, coordinating the delivery of user stories and epics","always looks for the right solution to issues rather than the quick solution","guidance and leadership on the Challenge 3 and Business Instance epics has been invaluable"]},
+ {p:"FY23 Q2",d:"Jan 2023",r:"High Performer",c:"hp",a:["Delivered Phase 2 business-instance access control on Jan 19, 2023, on time","Improved code quality and documentation of new features"],q:["continued to lead the 8Ball team from a technical perspective","managed to complete the development work on Business instance Phase 2 as planned","continued and excellent support of the production environment"]},
+ {p:"FY23 Q3",d:"Apr 2023",r:"High Performer",c:"hp",a:["Delivered the supplier top-parent feature","Two weeks on loan to a provisioning project: diagnosed a database connection-limit problem","Front-end Angular upgrade started; Angular self-mastery goal met Mar 31, 2023","Helped interview for two offshore roles"],q:["strong technical leadership for the team","fully independently and without needing much, if any, direction or guidance","a strong guide for the other team members"]},
+ {p:"FY23 Q4",d:"Jul 2023",r:"High Performer",c:"hp",a:["Led the Angular 13 to 14 front-end upgrade","Removed redundant legacy code using OOP and adopted RxJS","Cut redundant REST calls for performance","Helped interview candidates for offshore openings"],q:["completes all his tasks with minimal supervision, and always guides the other developers","designs his solutions with a strong eye for continual improvement, quality, and efficiency","invaluable member of the development team"]},
+ {p:"FY24 Q1",d:"Oct 2023",r:"High Performer",c:"hp",a:["Designed the new Monthly and Quarterly forecast tab; business power users loved it","Automatic loading progress for all views; RxJS reactive patterns","Toast notifications for failed network requests, a new capability","Mentored a new offshore developer"],q:["goes out of his way to ensure the 8Ball application is working optimally","always thinking of the most maintainable and efficient solutions"]},
+ {p:"FY24 Q2",d:"Jan 2024",r:"High Performer",c:"hp",a:["Angular upgrade reached UAT","New threshold-comments design, well received","Built Angular Material dialogs","Code quality up to 80% better than the old JavaScript (self-measured)"],q:["instrumental in rewriting the Threshold logic and ensuring all the business scenarios were implemented and functioning as required","always prioritizing issues and digging deep to find quick and effective solutions for all production support issues"]},
+ {p:"FY24 Q3",d:"Apr 2024",r:"High Performer",c:"hp",a:["Shipped the AngularJS to Angular 14 upgrade to production","About 2,000 fewer lines of code than the old AngularJS client","New forecast tab and threshold comments \"were a hit\""],q:["Completion of this project is a great achievement that Sai can be proud of","Deployment of this project occurred with no major bugs or interruptions to the business","always quick to lend a hand and answer questions whenever the need arises"],f:"Add more substance to user stories (noted in my acknowledgement)."},
+ {p:"FY24 Q4",d:"Jul 2024",r:"High Performer",c:"hp",a:["Designed AutoSweeper: one-click receivables cleanup that saves 16-24 working hours a quarter (self-reported)","Drill-down hyperlinks and breadcrumbs on every breakdown level","Filter choices retained across tabs","Toast and email notifications for users and proactive IT monitoring"],q:["As always, Sai goes above and beyond in his role as the development lead for 8Ball."]},
+ {p:"FY25 Mid-Year",d:"Jan 2025",r:"On Track",c:"tr",a:["10 of 12 UI enhancements delivered; user dashboard MVP at 80%","Upgraded two sister provisioning apps (Spring Boot, Java, Maven to Gradle) to production by Dec 2024","Security dependency fixes deployed in November","OAuth changes at 60%; knowledge transfer for new developers"],q:["exemplary job of juggling multiple priorities and responsibilities","an excellent job with no prior knowledge of the application"]},
+ {p:"FY25 Year End",d:"mid 2025",r:"Achieved Expectations",c:"ae",a:["Designed and led all business requirements","User dashboard MVP delivered","8Ball OAuth2 migration: requirements, architecture and request-flow diagrams (8Ball integrates with 4 other apps), 80% complete","Third-party dependency vulnerabilities fixed (May 2025)","Ran knowledge-transfer sessions; mentored an infrastructure-upgrade developer and an application-upgrade developer"],q:["driving force behind the 8Ball Dashboard project and the main developer on the OAuth initiative","instrumental in the success of the team in meeting its goals and supporting the business","very strong relationship with the 8Ball business partners"]},
+ {p:"FY26 Expectations",d:"Jul 2025",r:"Goals",c:"",a:["90% average on the month-end scorecard","8Ball priorities: Contract Manager dashboard, Reconcile My Contracts, service-line view, threshold-comment enhancements","Self-mastery: Ansible, Puppet, Terraform, a DevOps course, Spring Boot docs","Stay within the OpEx budget"],q:[]},
+ {p:"FY26 Mid-Year",d:"Jan 2026",r:"On Track",c:"tr",a:["Delivered the Contract Manager dashboard, Reconcile My Contracts and monthly threshold-comment enhancements","Led dashboard filtering, forecast accuracy reporting and the AutoSweeper backend, UI and reports","Receivables optimizations and contract-lifecycle accuracy fixes","Month-end: 8Ball saw no issues"],q:["often goes above and beyond in demonstrating competence","His expertise is essential in planning 8Ball sprints and PI objectives","continuous passion for learning and development"]},
+ {p:"FY26 Year End",d:"2026",r:"Achieved Expectations",c:"ae",a:["OAuth2 Phase 2 deployed Mar 27, 2026 with the networking team, application stable","Reconcile filters (Jul), My Contracts (Sep), Auto Monthly Threshold Comments (Sep), AutoSweeper reports in S3 (Sep)","Designed the CM Stats View, GPO Leader View, six-dimension Hierarchy Mapping and Forecast Evolution views","Updated the Java 8 build on decade-old CI servers; API performance work","All FY26 objectives marked completed on Jun 30, 2026; moved from feature ownership to solution ownership"],q:["an invaluable member of the team and a significant driver of 8Ball's continued success","laid the groundwork for broader Business Intelligence capabilities","impact on the team and the platform this year has been significant and greatly appreciated"],f:"Keep refining estimation and prioritization so commitments match delivery timelines, and keep communication collaborative and solution-oriented. My plan: buffer estimates for legacy-system incidents and flag revised timelines early."}
+];
+
+// ---- data: designs ----
+var DESIGNS=[
+ {t:"Modernization assessment: re-platform or upgrade?",d:"Dec 2026",c:"Platform",prob:"After a re-org, leadership asked to modernize a production forecasting platform: move to Databricks, or rebuild the UI on the corporate design kit.",opts:"Databricks re-platform · React rewrite on the design kit · in-place upgrade with design tokens.",dec:"Upgrade in place. Keep PostgreSQL as the system of record. Use Databricks for model compute, analytics and extracts. Adopt design tokens in Angular.",res:"Named the one real risk (end-of-life Java 8, Spring Boot 2.2, Angular 14) and proposed an ordered path with a spike: Java 17 and Boot 2.7 on a branch. Inventory: 3,500+ contracts, ~550 classes, ~180 endpoints, 9 pipelines, 48 components."},
+ {t:"Design-kit component mapping",d:"Dec 2026",c:"Platform",prob:"Can a React-only design kit replace an Angular 14 UI?",opts:"Full React rewrite · keep Angular and take the tokens.",dec:"Keep Angular. The kit has no Angular package, no date picker and limited tables, and its 683 CSS tokens carry over on their own.",res:"Mapped components as Yes, Likely, Partial or Gap and said plainly which pages were not read, with a short spike proposed."},
+ {t:"PostgreSQL 9.3 to managed Postgres",d:"Dec 2026",c:"Data",prob:"The database runs on a release that has been end-of-life since 2020, and there is no in-place upgrade.",opts:"Dump and restore · vendor migration tool (beta) · staged logical replication.",dec:"Dump and restore with a staging rehearsal, a single cutover window between import runs avoiding month-end, and a written rollback.",res:"Found the main code risk: runtime-created inheritance partitions and triggers, so recommended declarative partitioning. Wrote a 12-item risk register and a 2-3 month plan. Noted that extracting tables to Delta is not a database migration."},
+ {t:"Fiscal calendar externalization",d:"Aug 2026",c:"Data",prob:"The fiscal year moves from July-June to calendar year with a six-month bridge. The old rule was hard-coded in Java, SQL functions and Angular.",opts:"Tactical in-place migration · build a calendar engine and make the migration its first data load.",dec:"Two small tables (rule rows and a generated period map) read by SQL, a cached Java service and the Angular client, all behind a MAP/LEGACY switch with shadow comparison.",res:"38 stories, about 170 engineer-days, ready before the December month-end. Found latent defects on the way, such as integer period math and casts that would fail on the bridge key. Golden-master test over all history proves no restatement."},
+ {t:"Multiple predecessors for a contract",d:"Jul-Aug 2026",c:"Data",prob:"The model allowed one predecessor, but the source system can hold many (one case merged nine).",opts:"Many columns · delimited value in the existing column · one row per pair.",dec:"Pipe-delimited value with fail-fast validation, a junction table, a UI badge, and skipping forecast migration when there is more than one.",res:"27 stories, about 94 points, three spikes. Aggregation deferred to Phase 2 because admin fees change across merged contracts."},
+ {t:"AutoSweeper 2: automated receivable clearing",d:"Aug 2026",c:"Process",prob:"Contract managers reviewed receivables that were small and well allocated.",opts:"Rule engine inside the receivables module · separate microservice.",dec:"Four independent, admin-configurable rules, two triggers, eligibility gates, a 12-hour schedule plus on-demand evaluation, and an audit record for every evaluation.",res:"22 stories plus a design spike. Documented an intentional edge behavior so nobody fixes it without sign-off, and gated one story on a business precedence decision."},
+ {t:"Forecast accuracy pre-computation",d:"May-Jul 2026",c:"Performance",prob:"Queries on a table of 12M+ growing rows made dashboard tabs slow.",opts:"More indexes and caching · pre-computed tables.",dec:"A Spring Integration pre-computation process feeding a dashboard table and a denormalized contract-metadata table, reusable across tabs.",res:"Default load about 50 s to about 5 s. A 31 s filter to under 1 s. In dev: 23 s to 3.2 s, 6 s to 0.4 s, dropdown mapping 10 s to 4 s. Asked for time openly: stories sized at 75 h against 56-61 h capacity."},
+ {t:"OAuth2 on Azure AD B2C (Phase 2)",d:"Jan-Mar 2026",c:"Security",prob:"Retire the legacy identity provider while keeping login, service-to-service calls and API protection working.",opts:"One resource server per API · fewer shared ones.",dec:"Authorization code for users, client credentials for service calls, and a resource server for consumer teams. Two JWT decoders with separate key sets, scope-to-role mapping, a token-refresh service with request queuing, one secret per client registration.",res:"21 files, 741 additions. Production on March 27, 2026, with an announced timeline, per-consumer impact table and per-environment post-deploy checklist. Escalated by email and phone when on-call was unreachable."},
+ {t:"Databricks data integration",d:"Jun-Nov 2026",c:"Data",prob:"Finance Tech wanted 8Ball data in Databricks without another manual hop.",opts:"Bridge via BigQuery · direct extract · API pull by a scheduled job.",dec:"API pull, on the principle of not copying data at every consumption layer.",res:"Delivered OAuth2-protected extract endpoints with instance scoping by token role, plus the token cURL recipe and troubleshooting chain."},
+ {t:"Network egress and proxy investigation",d:"Mar 2026",c:"Infra",prob:"Token calls to the identity provider timed out from the cloud hosts but worked from a laptop.",opts:"Keep the legacy NAT instance · NAT gateway · route subnets to the internet gateway · retire the proxy · JVM proxy settings.",dec:"Fixed at the network level by allow-listing the NAT address. Found that the JVM ignores Linux proxy variables, unlike curl.",res:"Wrote a structured summary with open items and options, no rush on the larger change."},
+ {t:"CI server to GitHub connectivity",d:"Aug 2026",c:"Infra",prob:"CI could no longer clone after token authentication was blocked.",opts:"Machine user with fine-grained token · SSH egress exception.",dec:"SSH, with the firewall rule rescoped from one IP to the GitHub hostname.",res:"A false-positive port check hid that the firewall was inspecting SSH. The host name rotated across three IPs and only one was allowed, so the pipeline passed or hung depending on DNS. Fixed key permissions, and the permanent rule was documented."},
+ {t:"CI server recovery and root cause",d:"Mar 2026",c:"Infra",prob:"After a disk cleanup, a restart exposed ordering and foreign-key errors and took the CI server down for 3-4 hours.",opts:"Rebuild the repositories · reset the history database.",dec:"Backed up first, reset history only, kept pipeline configuration, and watched the next overnight run.",res:"Labeled the cause a well-supported hypothesis, listed the evidence, and set a rule never to touch that directory again."},
+ {t:"Builds on a 2015 Java runtime",d:"Dec 2025-Feb 2026",c:"Infra",prob:"Builds failed on HTTPS and certificate errors, recurring every month.",opts:"Temporary JDK side install · permanent toolchain update.",dec:"Imported the missing roots into the truststore using certificates from an unintercepted machine, then moved the server, agents, log shipper and Gradle to a current Temurin 8 build.",res:"Framed as operational debt so a 16-hour story was pulled into the sprint."},
+ {t:"Puppet modernization plan and Phase 0",d:"Aug 2026",c:"Infra",prob:"A masterless Puppet 3.7 setup with 22 vendored modules and no tests.",opts:"Rewrite · modernize in place.",dec:"Modernize in place, one safe hop at a time: tests first, then Hiera, Puppet, and OS. Explicitly skipped a Puppet master, an Ansible rewrite and per-class specs.",res:"Phase 0 shipped: pinned module file, drift check, lint gate (1,771 findings down to 2), eight role compile tests and Gradle tasks. The gate found real bugs on day one."},
+ {t:"UI redesign mockups",d:"Apr-Jul 2026",c:"UX",prob:"A 10-year-old interface and hard-to-read business-proposed mockups.",opts:"Business spec as drawn · redesign with options for a vote.",dec:"Interactive HTML mockups for about 10 screens, with sticky columns, collapsible groups, filter chips, trend charts and night mode.",res:"Asked for a stakeholder review before development to avoid rework, and handed mockups over with what to focus on and what not to copy."},
+ {t:"Import file size reduction",d:"Oct 2026",c:"Delivery",prob:"A very large import file slowed the pipeline and month-end.",opts:"Process faster · reduce upstream.",dec:"Upstream reduced the extract and 8Ball validated the import.",res:"About 600,000 rows. A later month-end issue showed the reduction filter dropped some contracts, so coverage validation comes before the next change."},
+ {t:"Multi-tenant business instances",d:"2021-2023",c:"Platform",prob:"One product, many business units, new ones created without developer work.",opts:"Separate deployments · tenant scoping in the model.",dec:"Server-side tenant scoping through every layer, per-instance tables and cache keys, and a value object for tenant names.",res:"Phase 2 access control delivered Jan 19, 2023, on time."},
+ {t:"AngularJS to Angular 14",d:"2023-2024",c:"Delivery",prob:"A decade-old AngularJS client.",opts:"Big-bang rewrite · staged upgrade.",dec:"Led design, architecture and build of Angular 14 with RxJS, Material dialogs, global error toasts and loading progress.",res:"Shipped with no major bugs or interruptions; about 2,000 fewer lines and fewer redundant REST calls (self-measured)."}
+];
+
+// ---- data: ops ----
+var OPS=[
+ {k:"Shell",items:["CRF import script with a freshness check, correct exit codes and retry limits, so stale files are never reimported and failures are never reported as success (2019).","Database dump and refresh scripts, restore scripts that pick the right secret per environment.","Server lockdown script adapted for a cloud-provider change and moved into Terraform remote-exec (2021).","Scanning wrapper scripts in the build pipeline: Black Duck, later Nexus Lifecycle, with logging and cleanup (2021-2024).","Cleanup scripts with cron, and CLI plumbing that carries OAuth2 parameters through the import and extract jobs (2025-2026).","CI debugging in bash: proxy variables, git URL rewriting, truststore edits, and trimmed test scripts documented with why each stage was disabled."]},
+ {k:"Linux",items:["PostgreSQL authentication moved from trust to md5; connect-only and read-only database roles; access cleanup when people leave.","Server lockdown across application, CI, container, database, proxy and monitoring hosts: default accounts locked and sudo removed (2021).","Root volume growth, JVM heap and GC tuning in the RPM defaults (Parallel to G1), cron for backups, Redis flush and temp cleanup.","TLS and Java truststores with keytool, JDK alternatives and symlink repair, manual JDK installs.","iptables inspection on a NAT host, security-group-gated SSH, and designs for SysV-to-systemd and iptables-to-nftables."]},
+ {k:"Services",items:["Spring Boot packaged as an RPM with tuned environment defaults; Jolokia endpoints behind security, debug off in production.","Python forecasting service on gunicorn, with workers sized to the instance (10 workers on 16 cores) and concurrent request handling.","Hikari pool sizes, bounded executors and timeouts; Redis for cache and sessions with scheduled flush.","Application behind a load balancer with TLS termination and forwarded-header handling, with proxy timeouts raised after testing.","Spring Integration pipelines and scheduled jobs for imports, aggregation and accuracy."]},
+ {k:"AWS",items:["Secrets Manager for database passwords and per-client OAuth secrets, fetched at backup time or read at startup.","EC2 sizing and volume growth; load balancers and certificates; S3 for imports, extracts, reports and backups.","Security groups: SSO proxy sources, VPN ranges, partner ETL ranges, HTTPS ingress for OAuth2.","NAT instance versus NAT gateway versus internet gateway design analysis.","Access key rotation and removal of hard-coded keys across pipelines (2026)."]},
+ {k:"Terraform",items:["Remote-exec provisioners across seven server modules for the 2021 lockdown.","Volume resizing, instance-type changes and security-group CIDR additions across 2019-2025.","Maintained module set: environment (subnets, security groups, bucket, keys), application, CI, database, container, proxy and monitoring servers, DNS and load balancer.","Learning in progress: current-generation Terraform alongside Ansible."]},
+ {k:"Puppet",items:["Roles and profiles for Postgres (auth and roles), database backup, Logstash log shipping, Redis flush and temp cleanup.","Environment gating, hiera data, and secrets read from Secrets Manager.","Modernization plan and Phase 0: pinned modules, drift check, lint gate, eight catalog-compile tests, Gradle tasks.","Ansible is a stated learning goal, not yet shipped work."]},
+ {k:"CI/CD",items:["Bamboo pipelines (2021) and GoCD pipelines for testing, staging and production, plus import and extract jobs.","Supply-chain scanning with Black Duck and Nexus Lifecycle; Log4j remediation and version pinning.","Spring Boot upgrade chain 1.2 to 2.2 with Gradle 5.6.4, and Maven to Gradle on two other services.","Build resilience: self-hosted Node repo when a download failed, Node 16 for new Macs, Gradle heap and Chrome fallback.","Incident recovery for the CI server and a permanent Java 8 toolchain fix."]},
+ {k:"End to end",items:["Requirements, design, build, test, package (RPM), deploy, monitor and support for one product for eight years.","Release lifecycle with hotfix branches and cherry-picks; release notes per month.","Monitoring: Riemann, health dashboard and disk-space metric, Jolokia and JMX, Logstash.","Alerting: import early-warning email, missing-file notifications, mail host migration.","Data operations: backups, refresh recipes, 203 Flyway migrations, month-end runbooks."]}
+];
+
+// ---- data: collaboration ----
+var COLLAB=[
+ {k:"Solution design",items:["Seven-section assessment for leadership: inventory, why it is healthy, a verdict per option, and the one real risk, ending in a clear recommendation.","Component mapping tables with Yes, Likely, Partial and Gap, and honest notes on what was not read.","Plans with phases, non-goals, rollback per phase and risks up front (Puppet, database migration, fiscal calendar).","Backlogs with stories, points, spikes and acceptance criteria, with answers on points versus hours.","Working HTML mockups instead of screenshots, labeled 'not production-ready', 'what to focus on' and 'what to keep in mind'.","Accepting small UAT feedback quickly, with a one-line reason."]},
+ {k:"Developer to developer",items:["Handed over a spike by forwarding the whole thread and pointing to where to start.","Put the back-end and front-end developers in one session so contracts and payloads were agreed before building.","Wrote a diagnosis with a 'not verified' section, then a numbered runbook, and offered a live walkthrough.","Ran knowledge-transfer sessions on the import file format and on local setup for newer developers.","Delivered system documentation for two applications; joined pull-request discussions.","Shared how AI tooling is used in day-to-day development."]},
+ {k:"Helping other teams",items:["Wrote the production notice for consumer teams: endpoints, scopes, timeline, impact, and the secrets-at-startup warning.","Walked consumer teams through client-credentials tokens, scope format and a sample call, and traced a failing job by establishing what had not changed.","Coordinated resource-server creation with the identity team, and corrected an access request so it granted only what was needed.","Escalated build failures to network and security with evidence of the recurring pattern.","Answered a licensing question precisely and supported access reviews and vulnerability follow-ups.","Trained developers on sister teams for their OAuth changes."]},
+ {k:"Mentoring",items:["Delegation with context: the whole decision history attached, and the starting section named.","Onboarding documents and training for new developers, onshore and offshore, with early-morning overlap for the offshore team.","Mentoring junior and mid-level developers through design and code reviews.","Interviewing candidates and onboarding hires.","Runbooks that teach what to test next, and offers to walk through live.","Pairing set-up with a stated goal."]},
+ {k:"Project communication",items:["Terse month-end step confirmations on a shared thread so the next owner can proceed.","Demo follow-ups that say what data the environment holds and why it differs from production.","Data discrepancy explained as 'downstream of the source file', relaying the upstream fix and an ETA window without blame.","Performance updates with before and after tables and the original versus modified queries, and a phased rollout offer.","Asking for more time with the reason, the numbers and the estimate gap.","Capacity, OpEx and program-increment planning shared openly; recurring sprint, demo and refinement cadence."]}
+];
+
+var GH={years:[2018,2019,2020,2021,2022,2023,2024,2025,2026],contrib:[1,155,307,168,224,132,163,155,136],days:[1,70,145,87,102,68,80,81,67],commits:[58,181,116,93,107,56,41,26,38],infra:[0,33,12,21,18,8,4,5,11]};
+var REPOS=[["angular-loading-bar","Fork. The automatic loading and progress bar for Angular apps, the kind used for the loading progress work."],["SystemDesignArchitecture","Fork. System design reference material."],["prompt-eng-interactive-tutorial","Fork. Anthropic's interactive prompt-engineering tutorial."],["Agent-Reach","Fork. Tools that give AI agents access to internet sources."],["elephant-goldfish-model","Fork. An open-source plugin for designing and reviewing software with agents."]];
+
+// ---- render: reviews ----
+(function(){
+ var strip=$("#ratingStrip"),list=$("#revList"),chips=$("#revChips"),els=[];
+ var fys=["All"];REVIEWS.forEach(function(r){var f=r.p.split(" ")[0];if(fys.indexOf(f)<0)fys.push(f)});
+ REVIEWS.forEach(function(r,i){
+  var d=el("details","rev reveal in");d.id="rv"+i;d.dataset.fy=r.p.split(" ")[0];
+  var h="<summary>"+(r.c?"<span class='tag' style='color:inherit'>"+r.r+"</span>":"<span class='tag'>Goals</span>")+"<span>"+r.p+"</span><span class='d'>"+r.d+"</span></summary>";
+  h+="<h4>Achievements I recorded</h4><ul>"+r.a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+  if(r.q.length)h+="<h4>My manager wrote</h4>"+r.q.map(function(x){return "<blockquote>“"+x+"”</blockquote>"}).join("");
+  if(r.f)h+="<div class='note'><b>Feedback:</b> "+r.f+"</div>";
+  d.innerHTML=h;list.appendChild(d);els.push(d);
+  if(r.c){var c=el("div","cell "+r.c,r.p.replace("FY","").replace(" Q","Q").replace(" Mid-Year","M").replace(" Year End","E"));c.title=r.p+": "+r.r;c.onclick=function(){chips.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed",o.textContent==="All"?"true":"false")});els.forEach(function(e){e.style.display=""});d.open=true;d.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})};strip.appendChild(c)}
+ });
+ fys.forEach(function(f,i){var b=el("button","chip",f);b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.onclick=function(){chips.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");els.forEach(function(e){e.style.display=(f==="All"||e.dataset.fy===f)?"":"none"})};chips.appendChild(b)});
+})();
+
+// ---- render: designs ----
+(function(){
+ var list=$("#dsgList"),chips=$("#dsgChips"),els=[],cats=["All"];
+ DESIGNS.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
+ DESIGNS.forEach(function(x){var d=el("details","dsg");d.dataset.c=x.c;
+  d.innerHTML="<summary>"+x.t+"<span class='d'>"+x.d+"</span> <span class='tag'>"+x.c+"</span></summary><p><b>Problem.</b> "+x.prob+"</p><p><b>Options.</b> "+x.opts+"</p><p><b>Decision.</b> "+x.dec+"</p><p><b>Result and risks.</b> "+x.res+"</p>";list.appendChild(d);els.push(d)});
+ cats.forEach(function(c,i){var b=el("button","chip",c);b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.onclick=function(){chips.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");els.forEach(function(e){e.style.display=(c==="All"||e.dataset.c===c)?"":"none"})};chips.appendChild(b)});
+})();
+
+// ---- render: ops + collab tabs ----
+function tabsFrom(data,tabsEl,panesEl){
+ data.forEach(function(c,i){
+  var b=el("button","chip"+(i===0?" on":""),c.k);b.type="button";b.setAttribute("role","tab");
+  var p=el("div","tabpane"+(i===0?" on":""),"<div class='card'><ul class='rules'>"+c.items.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></div>");panesEl.appendChild(p);
+  b.onclick=function(){tabsEl.querySelectorAll(".chip").forEach(function(o){o.classList.remove("on")});panesEl.querySelectorAll(".tabpane").forEach(function(o){o.classList.remove("on")});b.classList.add("on");p.classList.add("on")};
+  tabsEl.appendChild(b)});
+}
+tabsFrom(OPS,$("#opsTabs"),$("#opsPanes"));
+tabsFrom(COLLAB,$("#colTabs"),$("#colPanes"));
+
+// ---- render: bar charts ----
+function bars(id,axisId,labels,vals,titles){
+ var b=$(id),a=$(axisId),m=Math.max.apply(null,vals)||1;
+ vals.forEach(function(v,i){var w=el("div","bar","<em>"+v+"</em><i style='height:0%'></i>");w.title=titles?titles[i]:"";b.appendChild(w);
+  var bar=w.querySelector("i");setTimeout(function(){bar.style.height=Math.max(v/m*100*.82,v?2:0)+"%"},reduce?0:150);
+  a.appendChild(el("span",null,String(labels[i])))});
+}
+bars("#infraBars","#infraAxis",GH.years,GH.infra);
+bars("#ghBars","#ghAxis",GH.years,GH.contrib,GH.years.map(function(y,i){return y+": "+GH.contrib[i]+" contributions on "+GH.days[i]+" active days"}));
+bars("#cmBars","#cmAxis",GH.years,GH.commits);
+(function(){var g=$("#repoGrid");REPOS.forEach(function(r){g.appendChild(el("div","card","<span class='tag'>fork</span><h3><a href='https://github.com/gopalsai/"+r[0]+"'>"+r[0]+"</a></h3><p>"+r[1]+"</p>"))})})();
+
+// ---- terminal ----
+(function(){
+ var out=$("#out"),form=$("#tf"),inp=$("#cmd"),hist=[],hi=0;
+ function say(s){out.textContent+=s+"\n";out.scrollTop=out.scrollHeight}
+ var CMDS={
+  help:function(){return "whoami  skills  impact  timeline  stack  learning  reviews  designs  devops  collab  github  contact  theme  clear"},
+  reviews:function(){return REVIEWS.filter(function(r){return r.c}).map(function(r){return r.p+" ("+r.d+"): "+r.r}).join("\n")},
+  designs:function(){return DESIGNS.map(function(x){return "• "+x.t+" ("+x.d+")"}).join("\n")},
+  devops:function(){return OPS.map(function(o){return o.k+": "+o.items.length+" areas of evidence"}).join("\n")+"\n112 of 716 commits touch infra, shell, Terraform or Puppet."},
+  collab:function(){return COLLAB.map(function(o){return o.k}).join(" · ")},
+  github:function(){return "github.com/gopalsai\nContributions by year: "+GH.years.map(function(y,i){return y+"="+GH.contrib[i]}).join("  ")},
+  whoami:function(){return "Sai Gopal Nanduri · Staff Software Engineer at Premier Inc.\nFull-stack on a finance-critical forecasting platform; architecture, security, performance and mentoring."},
+  skills:function(){return Object.keys(GROUPS).map(function(g){return g+": "+GROUPS[g].nodes.map(function(n){return n[0]}).join(", ")}).join("\n")},
+  impact:function(){return IMPACT.map(function(i){return "• "+i.title+" — "+i.big.replace(/<[^>]*>/g,"")}).join("\n")},
+  timeline:function(){return TIMELINE.map(function(t){return t.y+"  "+t.t}).join("\n")},
+  stack:function(){return "Java 8 · Spring Boot · Spring Integration · JPA · Angular 14 · RxJS · TypeScript · PostgreSQL · Flyway · Redis · OAuth2/OIDC · AWS · Terraform · Puppet · Python"},
+  learning:function(){return LEARN},
+  contact:function(){return "GitHub: "+CONFIG.github+"\nLinkedIn: "+CONFIG.linkedin},
+  theme:function(){$("#theme").click();return "theme toggled"},
+  clear:function(){out.textContent="";return ""}
+ };
+ say("Welcome. Type 'help' to list commands.");
+ form.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim().toLowerCase();inp.value="";if(!v)return;hist.push(v);hi=hist.length;
+  say("$ "+v);var f=CMDS[v];var r=f?f():"command not found: "+v+" (try 'help')";if(r)say(r)});
+ inp.addEventListener("keydown",function(e){if(e.key==="ArrowUp"&&hi>0){hi--;inp.value=hist[hi];e.preventDefault()}else if(e.key==="ArrowDown"){hi=Math.min(hi+1,hist.length);inp.value=hist[hi]||"";e.preventDefault()}});
+})();
+
+reveal();
+})();
+</script>
+</body>
+</html>
