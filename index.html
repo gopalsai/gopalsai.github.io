@@ -227,7 +227,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 </section>
 </div>
 <aside class="stats" aria-label="Key numbers">
-      <div class="stat"><b data-n="8" data-suffix="+">8+</b><span>years across 3 projects</span></div>
+      <div class="stat"><b data-n="10" data-suffix="+">10+</b><span>years of experience, 3 projects in the last 8</span></div>
       <div class="stat"><b data-n="1000" data-suffix="+">1,000+</b><span>commits since 2018</span></div>
       <div class="stat"><b data-n="500" data-suffix="+">500+</b><span>pull-request merges</span></div>
       <div class="stat"><b data-n="12" data-suffix="M+">12M+</b><span>rows tamed in one redesign</span></div>
@@ -734,7 +734,7 @@ bars("#mgBars","#mgAxis",GH.years,GH.merges);
   devops:function(){return OPS.map(function(o){return o.k+": "+o.items.length+" areas of evidence"}).join("\n")+"\n200+ of 1,000+ commits touch infra, shell, Terraform or Puppet."},
   collab:function(){return COLLAB.map(function(o){return o.k}).join(" · ")},
   github:function(){return "github.com/gopalsai\nContributions by year: "+GH.years.map(function(y,i){return y+"="+GH.contrib[i]}).join("  ")+"\nCommits (8Ball + RRVault): "+GH.commits.reduce(function(a,b){return a+b},0)+" since 2018. By year: "+GH.years.map(function(y,i){return y+"="+GH.commits[i]}).join("  ")+"\nPull-request merges: "+GH.merges.reduce(function(a,b){return a+b},0)+". By year: "+GH.years.map(function(y,i){return y+"="+GH.merges[i]}).join("  ")},
-  whoami:function(){return "Sai Gopal Nanduri · Staff Software Engineer at Premier Inc.\nFull-stack on a finance-critical forecasting platform; architecture, security, performance and mentoring.\nOpen to learning new technologies; works smart and hard, vibe codes, and aims for the best possible outcome."},
+  whoami:function(){return "Sai Gopal Nanduri · Staff Software Engineer at Premier Inc., 10+ years of experience including internships.\nFull-stack on a finance-critical forecasting platform; architecture, security, performance and mentoring.\nOpen to learning new technologies; works smart and hard, vibe codes, and aims for the best possible outcome."},
   capabilities:function(){return [].slice.call(document.querySelectorAll("#capabilities .cap")).map(function(c){return c.querySelector("h3").textContent+": "+[].slice.call(c.querySelectorAll(".tag")).map(function(t){return t.textContent}).join(", ")}).join("\n")},
   skills:function(){return Object.keys(GROUPS).map(function(g){return g+": "+GROUPS[g].nodes.map(function(n){return n[0]}).join(", ")}).join("\n")},
   impact:function(){return IMPACT.map(function(i){return "• "+i.title+" — "+i.big.replace(/<[^>]*>/g,"")}).join("\n")},
